@@ -540,6 +540,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   border-radius: 50%;
   background: var(--accent);
 }
+.teaser__name { display: block; }
+.teaser__desc { display: block; margin-top: 2px; font-size: var(--step--1); line-height: 1.5; color: var(--slate); }
 .teaser .link { margin-top: auto; align-self: flex-start; }
 .modules--compact li { grid-template-columns: 2.5em minmax(0, 1fr); padding: 14px 0; }
 
