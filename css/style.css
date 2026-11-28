@@ -529,7 +529,17 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .teasers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(24px, 4vw, 56px); }
 .teaser { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 20px; }
 .teaser__list { margin: 20px 0 24px; border-top: 1px solid var(--rule); }
-.teaser__list li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.teaser__list li { position: relative; padding: 10px 0 10px 20px; border-bottom: 1px solid var(--rule); }
+.teaser__list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(10px + 0.8em - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 .teaser .link { margin-top: auto; align-self: flex-start; }
 .modules--compact li { grid-template-columns: 2.5em minmax(0, 1fr); padding: 14px 0; }
 
