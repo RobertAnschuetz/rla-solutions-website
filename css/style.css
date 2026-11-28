@@ -214,6 +214,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   isolation: isolate;
   overflow: hidden;
   padding-top: clamp(40px, 6vw, 88px);
+  padding-bottom: clamp(8px, 2vw, 24px);
 }
 
 .hero__paths {
@@ -287,94 +288,11 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 @keyframes fadein { to { opacity: 1; } }
 
 .hero__intro { margin-top: clamp(28px, 3.5vw, 44px); max-width: 44rem; }
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
-  margin-top: 28px;
-}
-
 .lead {
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--slate);
   max-width: 38em;
-}
-
-/* Commercial chain with AI layer: the hero's signature element.
-   Row 1 = the five commercial steps, row 2 = where AI applies.
-   The only ambient motion on the page: steps appear once, left to right. */
-.chain {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-top: clamp(56px, 7vw, 96px);
-}
-.chain__step {
-  grid-row: 1;
-  position: relative;
-  padding: 26px 20px 0 0;
-  border-top: 1.5px solid var(--ink);
-}
-.chain__step::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1.5px solid var(--ink);
-}
-.chain__name {
-  font: 450 var(--step-1)/1.25 var(--font-display);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-.chain__ai {
-  grid-row: 2;
-  position: relative;
-  margin-top: 36px;
-  padding: 20px 20px 0 0;
-  border-top: 1.5px dashed var(--accent);
-  color: var(--accent);
-  font-size: var(--step--1);
-  font-weight: 500;
-}
-.chain__ai::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.chain__ai.is-empty { border-top-color: transparent; }
-.chain__ai.is-empty::before { display: none; }
-.chain__note {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin-top: 20px;
-  font-size: var(--step--1);
-  color: var(--slate);
-}
-.chain__note b { color: var(--accent); font-weight: 600; }
-
-/* Hidden only when JS is present to reveal it; shown once it scrolls into view */
-.js .chain__step,
-.js .chain__ai:not(.is-empty) {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-}
-.js .chain.is-visible .chain__step,
-.js .chain.is-visible .chain__ai:not(.is-empty) {
-  opacity: 1;
-  transform: none;
-  transition-delay: calc(var(--i) * 140ms);
 }
 
 /* ---------- Sections ---------- */
@@ -710,13 +628,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   .hero__offer { gap: 8px 12px; border-radius: 18px; padding: 6px 6px 6px 14px; }
   .hero__offer-sub { display: none; }
   .hero__paths { opacity: 0.5; }
-  .chain { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 16px; }
-  .chain__step, .chain__ai { grid-row: var(--r); }
-  .chain__note { grid-row: 6; margin-top: 4px; }
-  .chain__step { grid-column: 1; border-top: 0; border-left: 1.5px solid var(--ink); padding: 0 0 26px 20px; }
-  .chain__step::before { top: 3px; left: -6px; }
-  .chain__ai { grid-column: 2; margin-top: 0; border-top: 0; padding: 2px 0 26px 0; }
-  .chain__ai::before { position: static; display: inline-block; margin-right: 8px; vertical-align: 0.1em; }
   .offer > div { grid-template-columns: 1fr; }
   .about__photo, .about__text { grid-column: 1 / -1; }
   .about__photo { max-width: 360px; margin-bottom: 40px; }
@@ -730,7 +641,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .chain__step, .js .chain__ai { opacity: 1; transform: none; }
   .hero__paths path { stroke-dasharray: none; }
   .js .hero__line > span { transform: none; }
   .js .hero__title { opacity: 1; }

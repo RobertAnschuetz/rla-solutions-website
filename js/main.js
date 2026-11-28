@@ -113,22 +113,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawPaths);
   }
 
-  // Hero chain: reveal once when it enters the viewport
-  const chain = document.querySelector('.chain');
-  if (chain) {
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          chain.classList.add('is-visible');
-          io.disconnect();
-        }
-      }, { threshold: 0.3 });
-      io.observe(chain);
-    } else {
-      chain.classList.add('is-visible');
-    }
-  }
-
   // contact.html?topic=Copilot%20training preselects the form topic
   const topic = new URLSearchParams(location.search).get('topic');
   if (topic) {
