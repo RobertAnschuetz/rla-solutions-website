@@ -242,37 +242,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .hero__paths path.is-accent { stroke: var(--accent); }
 @keyframes flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* Slim Copilot training line above the headline */
-.hero__offer {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  padding: 7px 7px 7px 16px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  -webkit-backdrop-filter: blur(6px);
-          backdrop-filter: blur(6px);
-  font-size: var(--step--1);
-  color: var(--slate);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease);
-}
-.hero__offer:hover { border-color: var(--ink); }
-.hero__offer strong { color: var(--ink); font-weight: 600; }
-.hero__offer-pill {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
-  transition: background-color 0.2s var(--ease);
-}
-.hero__offer:hover .hero__offer-pill { background: var(--accent); }
-
 .hero__title {
-  margin-top: clamp(24px, 3vw, 36px);
   max-width: 19ch;
   font: 330 clamp(2.75rem, 1.2rem + 6vw, 7rem)/0.98 var(--font-display);
   letter-spacing: -0.04em;
@@ -646,8 +616,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
   .hero__line, .hero__line > span { display: inline; }
   .js .hero__line > span { transform: none; animation: none; }
   .js .hero__title { opacity: 0; animation: fadein 0.8s 0.15s var(--ease) forwards; }
-  .hero__offer { gap: 8px 12px; border-radius: 18px; padding: 6px 6px 6px 14px; }
-  .hero__offer-sub { display: none; }
   .hero__paths { opacity: 0.5; }
   .offer > div { grid-template-columns: 1fr; }
   .about__photo, .about__text { grid-column: 1 / -1; }
