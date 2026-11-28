@@ -543,6 +543,16 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .teaser__name { display: block; }
 .teaser__desc { display: block; margin-top: 2px; font-size: var(--step--1); line-height: 1.5; color: var(--slate); }
 .teaser .link { margin-top: auto; align-self: flex-start; }
+/* Side by side, both columns share one row grid (subgrid), so titles,
+   intros and each list item line up across columns. Lists hold up to 10 items. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .teasers { row-gap: 0; }
+    .teaser { display: grid; grid-row: span 13; grid-template-rows: subgrid; }
+    .teaser__list { display: grid; grid-row: span 10; grid-template-rows: subgrid; align-content: start; }
+    .teaser .link { margin-top: 0; align-self: start; }
+  }
+}
 .modules--compact li { grid-template-columns: 2.5em minmax(0, 1fr); padding: 14px 0; }
 
 /* Closing call to action on every page */
