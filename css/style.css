@@ -128,6 +128,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 .button:hover { background: var(--accent); border-color: var(--accent); }
 .button:disabled { opacity: 0.6; cursor: progress; }
 .button--small { min-height: 42px; padding: 0 18px; font-size: var(--step--1); }
+.button--small .label-short { display: none; }
 
 .link {
   font-weight: 600;
@@ -611,7 +612,10 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 @media (max-width: 760px) {
   .teasers { grid-template-columns: 1fr; }
   :root { --header-h: 64px; }
-  .nav .button--small { display: none; }
+  /* Keep the intro-call button visible on phones, with a short label that fits next to the brand */
+  .nav .button--small { min-height: 38px; padding: 0 14px; white-space: nowrap; }
+  .button--small .label-long { display: none; }
+  .button--small .label-short { display: inline; }
   /* Headline wraps naturally on small screens; fade instead of line-by-line rise */
   .hero__line, .hero__line > span { display: inline; }
   .js .hero__line > span { transform: none; animation: none; }
